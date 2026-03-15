@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Therapy | Healing with Harmony</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header/Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            padding: 12px 30px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 100px;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            color: #a5b4cb;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .hero-video {
+            max-width: 800px;
+            margin: 60px auto 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            background: black;
+            height: 450px;
+        }
+
+        .hero-video img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.3), rgba(117, 76, 162, 0.3));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 5%;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 120px 5%;
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            color: white;
+        }
+
+        .step h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #a5b4cb;
+        }
+
+        .step p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Emotions Section */
+        .emotions {
+            padding: 120px 5%;
+            background: var(--light-bg);
+        }
+
+        .emotions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .emotion-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .emotion-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .emotion-emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .emotion-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .emotion-music {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 5%;
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 80px 5% 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a5b4cb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a5b4cb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-video {
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+
+        /* Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>🎵</span>
+            <span>AI Music Therapy</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#emotions" class="nav-link">Emotions</a>
+            <a href="/login" class="nav-link">Login</a>
+            <a href="/register" class="cta-button">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Heal with Harmony,<br>Feel with AI</h1>
+            <p class="hero-subtitle">
+                Experience the future of emotional wellness. Our AI-powered system detects your emotions
+                in real-time and plays personalized music therapy to elevate your mood and reduce stress.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#how-it-works" class="cta-button">🎵 How It Works</a>
+                <a href="/register" class="cta-button" style="background: var(--secondary-gradient);">🚀 Let's Start
+                </a>
+            </div>
+
+            <div class="hero-video">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Music Therapy">
+                <div class="video-overlay">
+                    <h2 style="font-size: 2.5em; margin-bottom: 20px;">Live Emotion Detection</h2>
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">Real-time facial expression analysis with AI</p>
+                    <a href="/dashboard" class="cta-button" style="background: white; color: #667eea;">🎭 Lets Try</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">✨ Why Choose AI Music Therapy?</h2>
+
+        <div class="features-grid">
+            <div class="feature-card floating">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Detection</h3>
+                <p>Advanced YOLOv12 and VGG16 models for precise facial emotion recognition with 95% accuracy.</p>
+            </div>
+
+            <div class="feature-card floating" style="animation-delay: 0.2s;">
+                <div class="feature-icon">🎵</div>
+                <h3>Personalized Music</h3>
+                <p>Intelligent music selection based on your detected emotions for optimal therapeutic effect.</p>
+            </div>
+
+            <div class="feature-card floating" style="animation-delay: 0.4s;">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-time Processing</h3>
+                <p>Instant emotion detection and music adaptation with multi-threaded processing for smooth experience.
+                </p>
+            </div>
+
+            <div class="feature-card floating" style="animation-delay: 0.6s;">
+                <div class="feature-icon">📊</div>
+                <h3>Emotion Analytics</h3>
+                <p>Track your emotional patterns over time with detailed insights and progress reports.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <h2 class="section-title">🎯 How It Works</h2>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Face Detection</h3>
+                <p>Our YOLOv12 model detects faces in real-time using your webcam or uploaded images.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Emotion Analysis</h3>
+                <p>VGG16 deep learning model classifies facial expressions into 7 different emotions.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Music Selection</h3>
+                <p>AI selects the perfect therapeutic music from our curated library based on your emotion.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Play & Heal</h3>
+                <p>Personalized music plays automatically, helping regulate emotions and improve mood.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotions Section -->
+    <section class="emotions" id="emotions">
+        <h2 class="section-title">🎭 Emotion-Based Music Therapy</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: #64748b; font-size: 1.1em;">
+            Different emotions trigger different therapeutic music responses
+        </p>
+
+        <div class="emotions-grid">
+            <div class="emotion-card" style="border-top: 5px solid #4facfe;">
+                <div class="emotion-emoji">😊</div>
+                <div class="emotion-name">Happy</div>
+                <div class="emotion-music">Energetic & Uplifting</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #ff6b6b;">
+                <div class="emotion-emoji">😔</div>
+                <div class="emotion-name">Sadness</div>
+                <div class="emotion-music">Comforting & Soothing</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #f093fb;">
+                <div class="emotion-emoji">😠</div>
+                <div class="emotion-name">Anger</div>
+                <div class="emotion-music">Calming & Relaxing</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #a18cd1;">
+                <div class="emotion-emoji">😨</div>
+                <div class="emotion-name">Fear</div>
+                <div class="emotion-music">Gentle & Reassuring</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #ffd89b;">
+                <div class="emotion-emoji">😲</div>
+                <div class="emotion-name">Surprise</div>
+                <div class="emotion-music">Inspirational & Creative</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #8EC5FC;">
+                <div class="emotion-emoji">🤢</div>
+                <div class="emotion-name">Disgust</div>
+                <div class="emotion-music">Cleansing & Refreshing</div>
+            </div>
+
+            <div class="emotion-card" style="border-top: 5px solid #667eea;">
+                <div class="emotion-emoji">😐</div>
+                <div class="emotion-name">Neutral</div>
+                <div class="emotion-music">Balanced & Focused</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Transform Your Emotional Wellness?</h2>
+            <p class="cta-subtitle">
+                Join thousands of users who have found emotional balance through AI-powered music therapy.
+                No credit card required for free trial.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px;">
+                <a href="/register" class="cta-button"
+                    style="background: white; color: #667eea; padding: 15px 40px; font-size: 1.1em;">
+                    🚀 Get Started
+                </a>
+                <a href="/login" class="cta-button"
+                    style="background: transparent; border: 2px solid white; padding: 15px 40px; font-size: 1.1em;">
+                    🔐 Login
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎵 AI Music Therapy</h3>
+                <p style="color: #a5b4cb; line-height: 1.6; margin-top: 20px;">
+                    Using advanced AI to provide personalized music therapy for emotional well-being and mental health.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#emotions">Emotions</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/register">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Technology</h3>
+                <ul class="footer-links">
+                    <li><a href="#">YOLOv12 Face Detection</a></li>
+                    <li><a href="#">VGG16 Emotion Classification</a></li>
+                    <li><a href="#">Real-time Processing</a></li>
+                    <li><a href="#">Music Recommendation AI</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li>📧 support@aimusictherapy.com</li>
+                    <li>📞 +1 (555) 123-4567</li>
+                    <li>📍 AI Research Center, Tech City</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2026 AI Music Therapy. All rights reserved. | Facial Expression-Driven Music Therapy using Deep
+                Learning</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active class to current section in navigation
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .step, .emotion-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
